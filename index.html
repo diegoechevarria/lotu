@@ -14,7 +14,7 @@ main{padding:30px clamp(20px,4vw,58px);max-width:1500px;width:100%;margin:auto}.
 .search{display:flex;gap:10px;margin:20px 0 25px}.search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:white;outline:none}.search input:focus{border-color:var(--violet);box-shadow:0 0 0 3px #8060db20}.primary{background:var(--violet);color:white;padding:12px 17px;border-radius:12px;font-weight:650}.secondary{background:white;border:1px solid var(--line);color:var(--ink);padding:10px 14px;border-radius:11px}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}.section-head h3{margin:0;font-size:18px}.section-head a{color:var(--violet);font-size:13px;font-weight:650;cursor:pointer}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 25px}.stat,.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 5px 18px #20274308}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:5px}.stat em{font-style:normal;color:var(--mint);font-size:12px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.shop-art{height:112px;border-radius:13px;background:linear-gradient(135deg,#e7defc,#dff3eb);display:grid;place-items:center;font-size:42px;margin-bottom:12px}.card h4{margin:0 0 4px;font-size:15px}.card p{margin:0;color:var(--muted);font-size:13px}.pill{display:inline-flex;background:#f0ecfb;color:#6b50c3;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:700;margin-top:11px}.pill.mint{background:#e5f6f0;color:#218b72}.two{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.list{display:grid;gap:12px}.list-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.list-row:last-child{border:0}.mini{width:42px;height:42px;border-radius:12px;background:#f0ecfb;display:grid;place-items:center;font-size:20px}.list-row strong{display:block;font-size:14px}.list-row small{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.shop-art{position:relative;overflow:hidden;height:112px;border-radius:13px;background:linear-gradient(135deg,#e7defc,#dff3eb);display:grid;place-items:center;font-size:42px;margin-bottom:12px}.card h4{margin:0 0 4px;font-size:15px}.card p{margin:0;color:var(--muted);font-size:13px}.pill{display:inline-flex;background:#f0ecfb;color:#6b50c3;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:700;margin-top:11px}.pill.mint{background:#e5f6f0;color:#218b72}.two{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.list{display:grid;gap:12px}.list-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.list-row:last-child{border:0}.mini{width:42px;height:42px;border-radius:12px;background:#f0ecfb;display:grid;place-items:center;font-size:20px}.list-row strong{display:block;font-size:14px}.list-row small{color:var(--muted)}
 .panel{background:white;border:1px solid var(--line);border-radius:17px;padding:20px}.panel h3{margin:0 0 14px}.progress{height:8px;background:#eeeaf5;border-radius:99px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--violet),var(--mint));border-radius:99px}
 .demo-bar{background:var(--soft);border:1px solid #e0d6f8;color:#5a41ad;border-radius:12px;padding:9px 14px;font-size:12.5px;margin:-10px 0 20px}.pill.demo{background:#fff3d6;color:#8a6200}.section-head a{text-decoration:none}.card-link{display:block;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}.card-link:hover{border-color:var(--violet);transform:translateY(-2px)}:focus-visible{outline:3px solid var(--violet);outline-offset:2px}.search input:focus-visible{outline:none}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.hidden{display:none!important}.empty{padding:40px;text-align:center;color:var(--muted)}.toast{position:fixed;bottom:22px;right:22px;background:var(--ink);color:#fff;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
 @media(max-width:900px){.top-switch{display:inline-flex}.app{grid-template-columns:76px 1fr}.sidebar{padding:20px 10px}.brand{justify-content:center;padding:0}.brand-name,.tag,.profile-switch,.nav-label,.nav button span:not(.ico),.side-foot{display:none}.nav button{justify-content:center;padding:13px}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
@@ -30,14 +30,14 @@ main{padding:30px clamp(20px,4vw,58px);max-width:1500px;width:100%;margin:auto}.
 .product-meta span{background:#f4f2f8;color:#626a80;border-radius:20px;padding:4px 8px;font-size:11px}
 @media(max-width:600px){.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.badge{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:#fff}.badge.off{opacity:.45;filter:grayscale(1)}.badge b{display:block;font-size:26px}.badge small{display:block;color:var(--muted)}.chat{display:grid;gap:10px;margin:0 0 12px;max-height:420px;overflow:auto}.bubble{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap}.bubble.me{background:var(--soft);justify-self:end}.bubble.ai{background:#fff;border:1px solid var(--line);justify-self:start}.field{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit}details>summary{cursor:pointer}.nav-wrap{min-width:0}.nav button{flex:none}@media(max-width:600px){.nav-wrap{flex:1}.nav{scrollbar-width:none;justify-content:flex-start}.nav::-webkit-scrollbar{display:none}}
-</style></head>
+.shop-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.mini-sum{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.sum-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.sum-meta span{background:#f4f2f8;color:#626a80;border-radius:20px;padding:5px 10px;font-size:12px}</style></head>
 <body>
 <div class="app">
 <aside class="sidebar">
  <div class="brand"><div class="mark">∞</div><div><div class="brand-name">LOTU</div><div class="tag">EL COMERCIO NOS CONECTA</div></div></div>
  <button class="profile-switch" id="switchRole">Espacio actual <strong id="roleLabel">Clientes</strong><small>↕ Cambiar de perfil</small></button>
  <div class="nav-wrap"><div class="nav-label">MENÚ PRINCIPAL</div><nav class="nav" id="nav"></nav></div>
- <div class="side-foot">Una comunidad que conecta.<br><small>Prototipo v0.4.3</small><br><small id="dbStatus">○ Modo local</small></div>
+ <div class="side-foot">Una comunidad que conecta.<br><small>Prototipo v0.4.4</small><br><small id="dbStatus">○ Modo local</small></div>
 </aside>
 <main>
  <div class="top"><div><div class="eyebrow" id="eyebrow">TU COMUNIDAD LOCAL</div><h1 id="pageTitle">Descubre lo que tienes cerca</h1><p class="sub" id="pageSub">Comercios, productos y experiencias que merecen la pena.</p></div><div class="top-actions"><button class="top-switch" id="switchRoleTop" aria-label="Cambiar de espacio"><span id="roleLabelTop">Clientes</span><span aria-hidden="true">⇄</span></button><button class="avatar" id="accountBtn" aria-label="Abrir cuenta">L</button></div></div>
@@ -184,16 +184,20 @@ function defaultPage(r){return r==="association"?"Resumen":"Inicio"}
 function validPage(r,p){return menus[r].some(x=>x[1]===p)||p==="Cuenta"||(r==="client"&&p.startsWith("Ficha:"))||(r==="client"&&p==="Buscar"&&!!lastQuery)}
 function readHash(){const m=location.hash.slice(1).split("/");const r=m[0];let p="";try{p=decodeURIComponent(m.slice(1).join("/"))}catch(e){}
  if(!menus[r])return false;role=r;page=validPage(r,p)?p:defaultPage(r);store.set("lotu_role",role);return true}
-const $=i=>document.getElementById(i);let editIdx=-1;
+const $=i=>document.getElementById(i);let editIdx=-1,shopEdit=false,prodOpen=false;
 function loadJ(k,d){try{return JSON.parse(store.get(k))||d}catch(e){return d}}
 const getShop=()=>loadJ("lotu_shop",{name:"",desc:"",phone:"",hours:"",category:"",address:"",city:"",postal:"",website:"",instagram:""}),getProds=()=>loadJ("lotu_products",[]);
 function localProducts(){const b=getShop(),n=b.name||"Mi comercio";return getProds().map(p=>({own:true,icon:"🛍️",img:p.img,name:p.name,shop:n+" · "+(b.city||"tu catálogo local"),price:p.price,tags:[p.desc,p.category,p.sizes,p.colors,p.availability,b.category,b.city].filter(Boolean).join(" ")}))}
 function renderShop(){
  const s=getShop(),ps=getProds(),e=ps[editIdx];
- content.innerHTML=`
+ const synced=dbOn()&&!DB.conflict,showForm=!s.name||shopEdit,showProd=!!e||prodOpen||ps.length===0;
+ const state=synced?(s.rid?"Publicada en LOTU":"Pendiente de sincronizar"):"Solo en este navegador";
+ const link=u=>/^https?:\/\//i.test(u)?u:"";
+ const summary=`<div class="panel"><div class="mini-sum"><div class="mini" style="width:56px;height:56px;font-size:28px">🏬</div><div style="flex:1;min-width:180px"><h3 style="margin:0">${esc(s.name)}</h3><p class="sub" style="margin:2px 0 0">${esc(s.category||"Comercio local")}${s.city?" · "+esc(s.city):""}</p></div><span class="pill mint">${state}</span><button class="secondary" id="editShop" onclick="shopEdit=true;renderShop();window.scrollTo(0,0)">Editar ficha</button></div>${s.desc?`<p style="margin-top:14px">${esc(s.desc)}</p>`:""}<div class="sum-meta">${s.phone?`<span>📞 ${esc(s.phone)}</span>`:""}${s.hours?`<span>🕒 ${esc(s.hours)}</span>`:""}${s.address?`<span>📍 ${esc(s.address)}${s.postal?", "+esc(s.postal):""}</span>`:""}${s.website?`<span>🌐 ${esc(s.website)}</span>`:""}${s.instagram?`<span>📷 ${esc(s.instagram)}</span>`:""}${s.assocs?`<span>🤝 ${esc(s.assocs)}</span>`:""}</div></div>`;
+ content.innerHTML=(!showForm?summary:`
  <div class="panel">
   <h3>Ficha de tu establecimiento</h3>
-  <p class="sub">Completa la información que verán los clientes cuando LOTU esté conectado a la base de datos.</p>
+  <p class="sub">Esta es la información que verán los clientes.</p>
   <div class="form-grid" style="margin-top:16px">
    <label>Nombre del comercio<input id="shopName" aria-label="Nombre del comercio" placeholder="Ej. Scarpa" value="${esc(s.name||"")}"></label>
    <label>Categoría<select id="shopCategory"><option value="">Selecciona una categoría</option>${["Moda y complementos","Calzado","Alimentación","Hogar y decoración","Belleza y bienestar","Hostelería","Servicios","Otros"].map(x=>`<option ${s.category===x?"selected":""}>${x}</option>`).join("")}</select></label>
@@ -206,11 +210,11 @@ function renderShop(){
    <label>Web<input id="shopWebsite" type="url" placeholder="https://..." value="${esc(s.website||"")}"></label>
    <label>Instagram<input id="shopInstagram" placeholder="@tucomercio o enlace" value="${esc(s.instagram||"")}"></label>
    <label class="wide">Asociaciones a las que perteneces (opcional)<input id="shopAssocs" placeholder="Separadas por comas. Puedes pertenecer a varias o a ninguna" value="${esc(s.assocs||"")}"></label>
-   <div class="wide"><button class="primary" onclick="saveShop()">Guardar ficha</button><p class="form-note">Los datos siguen guardándose solo en este navegador. Todavía no son visibles para otros usuarios.</p></div>
+   <div class="wide"><button class="primary" onclick="saveShop()">Guardar ficha</button> ${s.name?'<button class="secondary" onclick="shopEdit=false;renderShop()">Cancelar</button>':""}<p class="form-note">${synced?"Tu ficha se guarda en tu cuenta y la ven los demás usuarios de LOTU.":"Sin cuenta, los datos se guardan solo en este navegador y no los ve nadie más."}</p></div>
   </div>
- </div>
- <div class="section-head"><h3>${e?"Editar producto":"Añadir producto o servicio"}</h3></div>
- <div class="panel"><div class="form-grid">
+ </div>`)+`
+ <div class="section-head"><h3>${e?"Editar producto":"Añadir producto o servicio"}</h3>${showProd?"":`<button class="primary" id="showProdForm" onclick="prodOpen=true;renderShop()">＋ Añadir producto</button>`}</div>
+ ${showProd?`<div class="panel"><div class="form-grid">
   <label>Nombre del producto<input id="pName" placeholder="Ej. Abrigo de paño" value="${e?esc(e.name):""}"></label>
   <label>Precio<input id="pPrice" inputmode="decimal" placeholder="Ej. 59,90 €" value="${e?esc(e.price):""}"></label>
   <label class="wide">Descripción<textarea id="pDesc" rows="3" placeholder="Materiales, características, detalles...">${e?esc(e.desc||""):""}</textarea></label>
@@ -220,10 +224,10 @@ function renderShop(){
   <label>Colores<input id="pColors" placeholder="Ej. Marrón, negro" value="${e?esc(e.colors||""):""}"></label>
   <label>Unidades disponibles<input id="pStock" type="number" min="0" step="1" placeholder="Opcional" value="${e&&e.stock!==undefined?esc(String(e.stock)):""}"></label>
   <label>Fotografía<input id="pPhoto" type="file" accept="image/*" aria-label="Fotografía"></label>
-  <div class="wide"><button class="primary" onclick="saveProduct()">${e?"Guardar cambios":"Añadir producto"}</button> ${e?'<button class="secondary" onclick="editIdx=-1;renderShop()">Cancelar</button>':""}</div>
- </div></div>
+  <div class="wide"><button class="primary" onclick="saveProduct()">${e?"Guardar cambios":"Añadir producto"}</button> ${e?'<button class="secondary" onclick="editIdx=-1;renderShop()">Cancelar</button>':(ps.length?'<button class="secondary" onclick="prodOpen=false;renderShop()">Cerrar</button>':"")}</div>
+ </div></div>`:""}
  <div class="section-head"><h3>Tu catálogo (${ps.length})</h3></div>
- ${ps.length?`<div class="cards">${ps.map((p,i)=>`<article class="card"><div class="shop-art">${p.img?`<img src="${p.img}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`:"🛍️"}</div><h4>${esc(p.name)}</h4><p>${esc(p.price)}${p.category?" · "+esc(p.category):""}</p>${p.desc?`<p style="margin-top:6px">${esc(p.desc)}</p>`:""}<div class="product-meta">${p.sizes?`<span>Tallas: ${esc(p.sizes)}</span>`:""}${p.colors?`<span>Colores: ${esc(p.colors)}</span>`:""}${p.availability?`<span>${esc(p.availability)}</span>`:""}${p.stock!==""&&p.stock!==undefined?`<span>${esc(String(p.stock))} uds.</span>`:""}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="secondary" onclick="editIdx=${i};renderShop();window.scrollTo(0,0)">Editar</button><button class="secondary" onclick="delProduct(${i})">Eliminar</button></div></article>`).join("")}</div>`:`<div class="panel empty">Aún no has añadido productos. Los que añadas aparecerán en el buscador de clientes de este navegador.</div>`}`;
+ ${ps.length?`<div class="cards">${ps.map((p,i)=>`<article class="card"><div class="shop-art">${p.img?`<img src="${p.img}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`:"🛍️"}</div><h4>${esc(p.name)}</h4><p>${esc(p.price)}${p.category?" · "+esc(p.category):""}</p>${p.desc?`<p style="margin-top:6px">${esc(p.desc)}</p>`:""}<div class="product-meta">${p.sizes?`<span>Tallas: ${esc(p.sizes)}</span>`:""}${p.colors?`<span>Colores: ${esc(p.colors)}</span>`:""}${p.availability?`<span>${esc(p.availability)}</span>`:""}${p.stock!==""&&p.stock!==undefined?`<span>${esc(String(p.stock))} uds.</span>`:""}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="secondary" onclick="editIdx=${i};renderShop();window.scrollTo(0,0)">Editar</button><button class="secondary" onclick="delProduct(${i})">Eliminar</button></div></article>`).join("")}</div>`:`<div class="panel empty">Aún no has añadido productos. ${synced?"Los que añadas aparecerán en el buscador de los clientes.":"Los que añadas aparecerán en el buscador de este navegador."}</div>`}`;
  content.insertAdjacentHTML("beforeend",promosAdminHTML());
 }
 function dbMark(){if(dbOn()&&!DB.conflict){store.set('lotu_sb_dirty','1');dbSync()}}
@@ -231,7 +235,7 @@ function saveShop(){
  const data={name:$("shopName").value.trim(),category:$("shopCategory").value,desc:$("shopDesc").value.trim(),phone:$("shopPhone").value.trim(),hours:$("shopHours").value.trim(),address:$("shopAddress").value.trim(),city:$("shopCity").value.trim(),postal:$("shopPostal").value.trim(),website:$("shopWebsite").value.trim(),instagram:$("shopInstagram").value.trim(),assocs:$("shopAssocs").value.trim()};
  if(!data.name){toast("Introduce el nombre del comercio");$("shopName").focus();return}
  if(data.website&&!/^https?:\/\//i.test(data.website)){toast("La web debe empezar por https://");return}
- if(store.set("lotu_shop",JSON.stringify({...getShop(),...data}))){toast(dbOn()&&!DB.conflict?"Ficha guardada. Sincronizando con tu cuenta…":"Ficha guardada en este navegador");dbMark()}else toast("Tu navegador no permite guardar datos");
+ if(store.set("lotu_shop",JSON.stringify({...getShop(),...data}))){toast(dbOn()&&!DB.conflict?"Ficha guardada. Sincronizando con tu cuenta…":"Ficha guardada en este navegador");shopEdit=false;if(page==="Mi negocio")renderShop();dbMark()}else toast("Tu navegador no permite guardar datos");
 }
 function saveProduct(){
  const n=$("pName").value.trim();let pr=$("pPrice").value.trim();
@@ -245,7 +249,7 @@ function saveProduct(){
   if(editIdx>=0)a[editIdx]={...a[editIdx],...data,img:img!==null?img:a[editIdx].img};
   else a.unshift({...data,img:img||"",lid:rnd()});
   if(!store.set("lotu_products",JSON.stringify(a))){toast("No hay espacio: prueba con una foto más pequeña");return}
-  toast(editIdx>=0?"Cambios guardados":(dbOn()&&!DB.conflict?"Producto guardado. Sincronizando…":"Producto guardado en este navegador"));editIdx=-1;renderShop();dbMark();
+  toast(editIdx>=0?"Cambios guardados":(dbOn()&&!DB.conflict?"Producto guardado. Sincronizando…":"Producto guardado en este navegador"));editIdx=-1;prodOpen=false;renderShop();dbMark();
  };
  if(!f)return done(editIdx>=0?null:"");
  if(!f.type.startsWith("image/")){toast("Selecciona un archivo de imagen");return}
@@ -450,7 +454,7 @@ content.innerHTML=`<div class="panel"><h3>Mejora tu negocio</h3><p class="sub">S
 function renderMessages(){const a=assocData("messages");content.innerHTML=`<div class="panel"><h3>Comunicar a los comercios</h3><p class="sub">Los mensajes aparecen en el Inicio del espacio Comercios de este navegador.</p><div class="form-grid" style="margin-top:14px"><label class="wide">Asunto<input id="msgTitle" placeholder="Ej. Reunión de comerciantes"></label><label class="wide">Mensaje<textarea id="msgText" rows="3"></textarea></label></div><button class="primary" style="margin-top:14px" onclick="addMessage()">+ Enviar comunicación</button> <button class="secondary" id="msgAI" style="margin-top:14px" onclick="aiMessage()">✨ Redactar con IA</button></div><div class="section-head"><h3>Enviadas (${a.length})</h3></div><div class="panel list">${a.length?a.map(m=>`<div class="list-row"><div class="mini">✉</div><div style="flex:1"><strong>${esc(m.title)}</strong><small>${esc(m.text)}</small></div><button class="secondary" onclick="delMessage(${m.id})">Eliminar</button></div>`).join(""):'<p class="sub">Aún no has enviado comunicaciones.</p>'}</div>`}
 function addMessage(){const t=$("msgTitle").value.trim(),x=$("msgText").value.trim();if(!t||!x){toast("Indica asunto y mensaje");return}const a=assocData("messages");a.unshift({id:Date.now(),title:t,text:x});if(!saveAssocData("messages",a)){toast("No se pudieron guardar los datos en este navegador");return}toast("Comunicación guardada en este navegador");renderAssociation()}
 function delMessage(id){saveAssocData("messages",assocData("messages").filter(m=>m.id!==id));renderAssociation()}
-function go(p){page=p;const h="#"+role+"/"+encodeURIComponent(p);if(location.hash!==h)history.pushState(null,"",h);render()}
+function go(p){page=p;shopEdit=false;prodOpen=false;const h="#"+role+"/"+encodeURIComponent(p);if(location.hash!==h)history.pushState(null,"",h);render()}
 function syncFromHash(){const prev=shown;readHash();if(role+"/"+page!==prev)render()}
 /* ===== LOTU v0.3.0 ===== */
 const todayISO=()=>new Date().toISOString().slice(0,10);
