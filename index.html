@@ -37,7 +37,7 @@ main{padding:30px clamp(20px,4vw,58px);max-width:1500px;width:100%;margin:auto}.
  <div class="brand"><div class="mark">∞</div><div><div class="brand-name">LOTU</div><div class="tag">EL COMERCIO NOS CONECTA</div></div></div>
  <button class="profile-switch" id="switchRole">Espacio actual <strong id="roleLabel">Clientes</strong><small>↕ Cambiar de perfil</small></button>
  <div class="nav-wrap"><div class="nav-label">MENÚ PRINCIPAL</div><nav class="nav" id="nav"></nav></div>
- <div class="side-foot">Una comunidad que conecta.<br><small>Prototipo v0.4.2</small><br><small id="dbStatus">○ Modo local</small></div>
+ <div class="side-foot">Una comunidad que conecta.<br><small>Prototipo v0.4.3</small><br><small id="dbStatus">○ Modo local</small></div>
 </aside>
 <main>
  <div class="top"><div><div class="eyebrow" id="eyebrow">TU COMUNIDAD LOCAL</div><h1 id="pageTitle">Descubre lo que tienes cerca</h1><p class="sub" id="pageSub">Comercios, productos y experiencias que merecen la pena.</p></div><div class="top-actions"><button class="top-switch" id="switchRoleTop" aria-label="Cambiar de espacio"><span id="roleLabelTop">Clientes</span><span aria-hidden="true">⇄</span></button><button class="avatar" id="accountBtn" aria-label="Abrir cuenta">L</button></div></div>
@@ -45,6 +45,7 @@ main{padding:30px clamp(20px,4vw,58px);max-width:1500px;width:100%;margin:auto}.
  <section id="content"></section>
 </main></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+const RECOVERY_HASH=/(^|[#&])(access_token|error_code)=/.test(location.hash)?location.hash:"";
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
 const menus={
  client:[["⌂","Inicio"],["⌕","Explorar"],["▦","Planes"],["♜","Retos"],["★","Recompensas"],["◎","Mi perfil"]],
@@ -256,7 +257,7 @@ const allProducts=()=>[...localProducts(),...remoteProducts(),...demoCatalog],fk
 /* ===== LOTU v0.4.0 · Base de datos (Supabase) ===== */
 const LOTU_CONFIG={supabaseUrl:"https://gxsubiazcvngjztwmyat.supabase.co",supabaseKey:"sb_publishable_2E8nybDva9WThCAwZ5yZng__qQvtznv"}; /* opcional: rellenar para una publicación propia */
 const SUPABASE_ESM="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
-const DB={ready:false,sb:null,session:null,err:"",conflict:false,noShop:false,remoteShop:null,pulling:false,again:false,last:0,cache:{shops:[],products:[],inbox:[],mine:[]}};
+const DB={recovery:false,ready:false,sb:null,session:null,err:"",conflict:false,noShop:false,remoteShop:null,pulling:false,again:false,last:0,cache:{shops:[],products:[],inbox:[],mine:[]}};
 const dbCfg=()=>({url:(store.get("lotu_sb_url")||LOTU_CONFIG.supabaseUrl||"").trim(),key:(store.get("lotu_sb_key")||LOTU_CONFIG.supabaseKey||"").trim()});
 const dbConfigured=()=>{const c=dbCfg();return !!(c.url&&c.key)};
 const dbOn=()=>!!(DB.sb&&DB.session&&DB.session.user);
@@ -264,15 +265,18 @@ const dbUid=()=>dbOn()?DB.session.user.id:null;
 const rnd=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2,10);
 const nz=v=>(v==null||String(v).trim()==="")?null:String(v).trim();
 function dbKeyProblem(k){if(/^sb_secret_/.test(k))return "Esa es una clave secreta. Usa la clave pública (anon o publishable).";try{const p=JSON.parse(atob(k.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));if(p&&p.role==="service_role")return "Esa es la clave service_role, que nunca debe usarse en un navegador. Usa la clave anon (pública)."}catch(e){}return ""}
-function dbErr(e){const m=String(e&&(e.message||e.error_description)||e||"");if(/Invalid login credentials/i.test(m))return "Correo o contraseña incorrectos.";if(/already registered|already been registered/i.test(m))return "Ese correo ya tiene cuenta. Entra con tu contraseña.";if(/not confirmed/i.test(m))return "Confirma tu correo antes de entrar (te hemos enviado un enlace).";if(/row-level security|permission denied/i.test(m))return "No tienes permiso para hacer eso.";if(/Failed to fetch|NetworkError|Load failed/i.test(m))return "No se pudo conectar con la base de datos.";if(/máximo 3/.test(m))return "Cada cuenta puede tener como máximo 3 comercios.";if(/máximo 300/.test(m))return "Un comercio puede tener como máximo 300 productos.";if(/rate limit|too many/i.test(m))return "Demasiados intentos. Espera un momento.";if(/Password should be/i.test(m))return "La contraseña es demasiado débil (mínimo 8 caracteres).";if(m==="NOSHOP")return "Primero guarda tu ficha en Mi negocio.";if(m==="GONE")return "Ese registro ya no existe en tu cuenta.";return m.slice(0,160)||"Error desconocido"}
+function dbErr(e){const m=String(e&&(e.message||e.error_description)||e||"");if(/same password|different from the old/i.test(m))return "Elige una contraseña distinta a la anterior.";if(/session missing|expired/i.test(m))return "El enlace ha caducado. Pide uno nuevo.";if(/Invalid login credentials/i.test(m))return "Correo o contraseña incorrectos.";if(/already registered|already been registered/i.test(m))return "Ese correo ya tiene cuenta. Entra con tu contraseña.";if(/not confirmed/i.test(m))return "Confirma tu correo antes de entrar (te hemos enviado un enlace).";if(/row-level security|permission denied/i.test(m))return "No tienes permiso para hacer eso.";if(/Failed to fetch|NetworkError|Load failed/i.test(m))return "No se pudo conectar con la base de datos.";if(/máximo 3/.test(m))return "Cada cuenta puede tener como máximo 3 comercios.";if(/máximo 300/.test(m))return "Un comercio puede tener como máximo 300 productos.";if(/rate limit|too many/i.test(m))return "Demasiados intentos. Espera un momento.";if(/Password should be/i.test(m))return "La contraseña es demasiado débil (mínimo 8 caracteres).";if(m==="NOSHOP")return "Primero guarda tu ficha en Mi negocio.";if(m==="GONE")return "Ese registro ya no existe en tu cuenta.";return m.slice(0,160)||"Error desconocido"}
 async function dbLoad(){if(DB.sb)return DB.sb;const c=dbCfg();if(!c.url||!c.key)return null;
  if(!/^https:\/\/[^\s/]+/i.test(c.url)){DB.err="La dirección debe empezar por https://";return null}
  const pr=dbKeyProblem(c.key);if(pr){DB.err=pr;return null}
  let mk=window.supabase&&window.supabase.createClient;
  if(!mk){try{mk=(await import(SUPABASE_ESM)).createClient}catch(e){DB.err="No se pudo cargar la librería de la base de datos. Comprueba tu conexión.";return null}}
- DB.sb=mk(c.url.replace(/\/+$/,""),c.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});return DB.sb}
+ DB.sb=mk(c.url.replace(/\/+$/,""),c.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:"implicit"}});return DB.sb}
 async function dbInit(){DB.err="";const sb=await dbLoad();if(!sb){DB.ready=true;paintDb();return}
- try{const r=await sb.auth.getSession();DB.session=(r.data&&r.data.session)||null}catch(e){DB.err=dbErr(e)}DB.ready=true;paintGate();
+ try{const r=await sb.auth.getSession();DB.session=(r.data&&r.data.session)||null}catch(e){DB.err=dbErr(e)}if(RECOVERY_HASH){try{const q=new URLSearchParams(RECOVERY_HASH.replace(/^#/,""));
+  if(q.get("access_token")&&q.get("type")==="recovery"){const r=await sb.auth.setSession({access_token:q.get("access_token"),refresh_token:q.get("refresh_token")||""});if(r.error)throw r.error;DB.session=r.data.session;DB.recovery=true;gateMode="new";gateSkipped=false}
+  else if(q.get("error_code")){gateMode="reset";DB.gateNote="El enlace ha caducado o ya se usó. Pide uno nuevo."}}catch(e){gateMode="reset";DB.gateNote="El enlace ha caducado o ya se usó. Pide uno nuevo."}}
+ DB.ready=true;paintGate();
  sb.auth.onAuthStateChange((ev,s)=>{if(ev==="INITIAL_SESSION")return;DB.session=s||null;if(ev==="SIGNED_OUT"||ev==="USER_UPDATED")setTimeout(()=>{dbAfterAuth()},0)});
  await dbAfterAuth()}
 async function dbAfterAuth(){paintDb();try{await dbPullAll()}catch(e){DB.err=dbErr(e)}paintDb();render()}
@@ -355,26 +359,34 @@ async function dbSignUp(){const e=gv("gEmail").trim(),p=gv("gPass"),n=gv("gName"
   else{gateMode="in";buildGate(false,false,e);gNote("Cuenta creada. Revisa tu correo para confirmarla y después inicia sesión.",true)}}catch(x){gNote(dbErr(x))}gBusy(false)}
 /* ---- pantalla de acceso ---- */
 let gateMode="in",gateSkipped=false;
-function paintGate(){const ex=$("authGate");if(!dbConfigured()||dbOn()||gateSkipped){if(ex)ex.remove();return}
+function paintGate(){const ex=$("authGate");if(!dbConfigured()||(dbOn()&&!DB.recovery)||(gateSkipped&&!DB.recovery)){if(ex)ex.remove();return}
  if(!DB.ready){if(!ex)buildGate(true);return}
  if(!ex||ex.dataset.loading==="1")buildGate(false)}
+async function dbResetMail(){const e=gv("gEmail").trim();if(!e.includes("@")){gNote("Escribe tu correo");return}
+ gBusy(true);try{const r=await DB.sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});if(r.error)throw r.error;gNote("Si ese correo tiene cuenta, te hemos enviado un enlace para cambiar la contraseña. Revisa también el correo no deseado.",true)}catch(x){gNote(dbErr(x))}gBusy(false)}
+async function dbNewPass(){const p=gv("gPass"),q=gv("gPass2");if(p.length<8){gNote("La contraseña debe tener al menos 8 caracteres");return}if(p!==q){gNote("Las dos contraseñas no coinciden");return}
+ gBusy(true);try{const r=await DB.sb.auth.updateUser({password:p});if(r.error)throw r.error;DB.recovery=false;rememberUser(DB.session.user);await dbAfterAuth();toast("Contraseña cambiada. Ya has entrado.")}catch(x){gNote(dbErr(x))}gBusy(false)}
 function buildGate(loading,_k,mail){const old=$("authGate"),keepMail=mail||(old&&$("gEmail")?$("gEmail").value:"");if(old)old.remove();
  const d=document.createElement("div");d.id="authGate";d.dataset.loading=loading?"1":"";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Iniciar sesión o crear cuenta");
  d.style.cssText="position:fixed;inset:0;z-index:60;background:#202743;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto";
  const logo=`<div style="display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 4px"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#8060db,#36b99a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800">∞</div><strong style="font-size:30px;letter-spacing:.1em;color:#202743">LOTU</strong></div><p class="sub" style="text-align:center;margin:0 0 14px">El comercio nos conecta</p>`;
- const up=gateMode==="up";
- d.innerHTML=`<div class="panel" style="max-width:420px;width:100%;margin:auto">${logo}`+(loading?`<p class="sub" style="text-align:center;margin:24px 0">Cargando…</p>`:
- `<div role="tablist" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f0ecfb;border-radius:14px;padding:5px;margin-bottom:6px"><button role="tab" aria-selected="${!up}" id="gTabIn" class="${up?"secondary":"primary"}" style="${up?"border:0;background:transparent":""}">Iniciar sesión</button><button role="tab" aria-selected="${up}" id="gTabUp" class="${up?"primary":"secondary"}" style="${up?"":"border:0;background:transparent"}">Crear cuenta</button></div>
- <div class="search" style="flex-direction:column;margin:14px 0 6px">${up?`<input id="gName" aria-label="Tu nombre" placeholder="Tu nombre" autocomplete="name">`:""}<input id="gEmail" type="email" aria-label="Correo electrónico" placeholder="Correo electrónico" autocomplete="email" value="${esc(keepMail)}"><input id="gPass" type="password" aria-label="Contraseña" placeholder="${up?"Contraseña (mínimo 8 caracteres)":"Contraseña"}" autocomplete="${up?"new-password":"current-password"}"></div>
- <p id="gMsg" role="alert" style="min-height:20px;margin:0 0 8px;font-size:13px;text-align:center;color:#b3261e">${esc(DB.err&&!DB.sb?DB.err:"")}</p>
- <button class="primary" id="gSubmit" style="width:100%">${up?"Crear cuenta":"Entrar"}</button>
- <div style="text-align:center;margin-top:14px"><button class="secondary" id="gSkip" style="border:0;background:transparent;text-decoration:underline">Explorar sin cuenta</button></div>
- <p class="form-note" style="text-align:center">Tus datos se guardan en un servidor de la Unión Europea. Sin cuenta solo puedes ver el catálogo público y trabajar en modo local.</p>`)+`</div>`;
+ const m=gateMode,up=m==="up",note=DB.gateNote||(DB.err&&!DB.sb?DB.err:"");DB.gateNote="";
+ const msg=`<p id="gMsg" role="alert" style="min-height:20px;margin:0 0 8px;font-size:13px;text-align:center;color:#b3261e">${esc(note)}</p>`;
+ const tabs=`<div role="tablist" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f0ecfb;border-radius:14px;padding:5px;margin-bottom:6px"><button role="tab" aria-selected="${!up}" id="gTabIn" class="${up?"secondary":"primary"}" style="${up?"border:0;background:transparent":""}">Iniciar sesión</button><button role="tab" aria-selected="${up}" id="gTabUp" class="${up?"primary":"secondary"}" style="${up?"":"border:0;background:transparent"}">Crear cuenta</button></div>`;
+ const mail_=`<input id="gEmail" type="email" aria-label="Correo electrónico" placeholder="Correo electrónico" autocomplete="email" value="${esc(keepMail)}">`;
+ const link=(id,t)=>`<div style="text-align:center;margin-top:10px"><button class="secondary" id="${id}" style="border:0;background:transparent;text-decoration:underline">${t}</button></div>`;
+ let inner;
+ if(loading)inner=`<p class="sub" style="text-align:center;margin:24px 0">Cargando…</p>`;
+ else if(m==="reset")inner=`<h3 style="text-align:center;margin:0 0 6px">Recuperar contraseña</h3><p class="sub" style="text-align:center">Escribe tu correo y te enviaremos un enlace para elegir una contraseña nueva.</p><div class="search" style="flex-direction:column;margin:14px 0 6px">${mail_}</div>${msg}<button class="primary" id="gSubmit" style="width:100%">Enviar enlace</button>${link("gBack","Volver a iniciar sesión")}`;
+ else if(m==="new")inner=`<h3 style="text-align:center;margin:0 0 6px">Elige una contraseña nueva</h3><p class="sub" style="text-align:center">Mínimo 8 caracteres.</p><div class="search" style="flex-direction:column;margin:14px 0 6px"><input id="gPass" type="password" aria-label="Contraseña nueva" placeholder="Contraseña nueva" autocomplete="new-password"><input id="gPass2" type="password" aria-label="Repite la contraseña" placeholder="Repite la contraseña" autocomplete="new-password"></div>${msg}<button class="primary" id="gSubmit" style="width:100%">Guardar contraseña</button>`;
+ else inner=`${tabs}<div class="search" style="flex-direction:column;margin:14px 0 6px">${up?`<input id="gName" aria-label="Tu nombre" placeholder="Tu nombre" autocomplete="name">`:""}${mail_}<input id="gPass" type="password" aria-label="Contraseña" placeholder="${up?"Contraseña (mínimo 8 caracteres)":"Contraseña"}" autocomplete="${up?"new-password":"current-password"}"></div>${msg}<button class="primary" id="gSubmit" style="width:100%">${up?"Crear cuenta":"Entrar"}</button>${up?"":link("gForgot","¿Has olvidado tu contraseña?")}<div style="text-align:center;margin-top:6px"><button class="secondary" id="gSkip" style="border:0;background:transparent;text-decoration:underline">Explorar sin cuenta</button></div><p class="form-note" style="text-align:center">Tus datos se guardan en un servidor de la Unión Europea. Sin cuenta solo puedes ver el catálogo público y trabajar en modo local.</p>`;
+ d.innerHTML=`<div class="panel" style="max-width:420px;width:100%;margin:auto">${logo}${inner}</div>`;
  document.body.appendChild(d);if(loading)return;
- $("gTabIn").onclick=()=>{gateMode="in";buildGate(false)};$("gTabUp").onclick=()=>{gateMode="up";buildGate(false)};
- $("gSubmit").onclick=()=>up?dbSignUp():dbSignIn();$("gSkip").onclick=()=>{gateSkipped=true;paintGate()};
+ const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ on("gTabIn",()=>{gateMode="in";buildGate(false)});on("gTabUp",()=>{gateMode="up";buildGate(false)});on("gForgot",()=>{gateMode="reset";buildGate(false)});on("gBack",()=>{gateMode="in";buildGate(false)});
+ on("gSubmit",()=>m==="reset"?dbResetMail():m==="new"?dbNewPass():up?dbSignUp():dbSignIn());on("gSkip",()=>{gateSkipped=true;paintGate()});
  d.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();$("gSubmit").click()}});
- (($("gName")&&!$("gName").value)?$("gName"):$("gEmail")).focus()}
+ const f=$("gName")&&!$("gName").value?$("gName"):($("gEmail")||$("gPass"));if(f)f.focus()}
 function dbOpenGate(){gateSkipped=false;paintGate()}
 function dbClearSynced(){if(getShop().rid){["lotu_shop","lotu_products","lotu_sb_dirty","lotu_sb_del"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})}}
 async function dbSignOut(){try{await DB.sb.auth.signOut({scope:"local"})}catch(e){}DB.session=null;dbClearSynced();DB.cache.mine=[];DB.cache.inbox=[];DB.conflict=false;gateSkipped=false;gateMode="in";paintDb();toast("Sesión cerrada");render()}
